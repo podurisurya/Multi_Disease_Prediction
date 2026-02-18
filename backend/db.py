@@ -7,5 +7,5 @@ def init_db(app):
     # The MONGO_URI is now loaded from the app.config (via Config class in app.py)
     if not app.config.get("MONGO_URI"):
         # Fallback if not set via environment or Config class
-        app.config["MONGO_URI"] = "mongodb+srv://suryadb:suryadb@cluster0.6dkwocd.mongodb.net/health_db?appName=Cluster0"
+        app.config["MONGO_URI"] = "mongodb+srv://suryadb:<Password>@cluster0.6dkwocd.mongodb.net/health_db?appName=Cluster0"
     mongo.init_app(app)
