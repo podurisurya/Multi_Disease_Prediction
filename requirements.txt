@@ -1,0 +1,12 @@
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Werkzeug
+email_validator
+pandas
+numpy
+joblib
+scikit-learn
+pymysql
+Flask-PyMongo
+dnspython

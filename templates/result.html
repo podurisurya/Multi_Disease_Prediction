@@ -1,0 +1,214 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<div id="report-content">
+    <div class="row mb-3">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb bg-transparent px-0">
+                    <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a href="{{ prediction_url }}">Predict Disease</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Prediction Result</li>
+                </ol>
+            </nav>
+            <h2 class="font-weight-bold text-secondary-custom"><i class="fa-solid fa-heart-pulse mr-2 text-muted"></i>
+                Disease Prediction</h2>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Prediction Card -->
+        <div class="col-md-7 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body d-flex align-items-center justify-content-between px-5">
+                    <div class="d-flex align-items-center">
+                        {% if prediction_type == 'breast_cancer' %}
+                        <i class="fas fa-ribbon mr-4" style="font-size: 4rem; color: #e83e8c;"></i>
+                        <div>
+                            <h5 class="text-secondary font-weight-bold mb-0">Breast Cancer</h5>
+                            {% elif prediction_type == 'kidney' %}
+                            <i class="fas fa-lungs text-success mr-4" style="font-size: 4rem;"></i>
+                            <div>
+                                <h5 class="text-secondary font-weight-bold mb-0">Kidney Disease</h5>
+                                {% else %}
+                                <i class="fas fa-heart text-danger mr-4" style="font-size: 4rem;"></i>
+                                <div>
+                                    <h5 class="text-secondary font-weight-bold mb-0">Heart Disease</h5>
+                                    {% endif %}
+                                    <h1 class="display-3 font-weight-bold text-dark mb-0">{{ probability }}%</h1>
+                                </div>
+                            </div>
+                            <div>
+                                {% if risk_level == 'High' %}
+                                <span class="badge badge-pill badge-danger px-4 py-2"
+                                    style="font-size: 1.5rem; background: linear-gradient(90deg, #dc3545 0%, #e76c79 100%);">High
+                                    <small>(Risk Ratio)</small></span>
+                                {% else %}
+                                <span class="badge badge-pill badge-success px-4 py-2"
+                                    style="font-size: 1.5rem; background: linear-gradient(90deg, #28a745 0%, #5dd879 100%);">Low
+                                    <small>(Risk Ratio)</small></span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white border-0 px-5 pb-4">
+                            <p class="text-muted small mb-0">
+                                The results of the analysis of your inputs determine this rating.
+                                This risk assessment does not constitute a medical diagnosis.
+                                Please consult a doctor for a more accurate evaluation.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- How It Works -->
+                <div class="col-md-5 mb-4">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-header bg-white border-0 font-weight-bold text-secondary">
+                            <i class="fas fa-sync-alt text-primary mr-2"></i> How It Works
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex mb-3">
+                                <div class="mr-3">
+                                    <span class="fa-stack fa-1x">
+                                        <i class="fas fa-circle fa-stack-2x text-light"></i>
+                                        <i class="fas fa-database fa-stack-1x text-primary"></i>
+                                    </span>
+                                </div>
+                                <div>
+                                    <small class="text-muted">Get your health data baseline. We'll interpret
+                                        self-reported
+                                        medical
+                                        information.</small>
+                                </div>
+                            </div>
+                            <div class="d-flex">
+                                <div class="mr-3">
+                                    <span class="fa-stack fa-1x">
+                                        <i class="fas fa-circle fa-stack-2x text-light"></i>
+                                        <i class="fas fa-robot fa-stack-1x text-success"></i>
+                                    </span>
+                                </div>
+                                <div>
+                                    <small class="text-muted">Logistic Chain calculations diagnose based on
+                                        prediction.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Explainable AI Insights -->
+                <div class="col-md-7 mb-4">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-header bg-white border-0 font-weight-bold text-secondary">
+                            <i class="fas fa-globe-americas text-primary mr-2"></i> Explainable AI Insights
+                        </div>
+                        <div class="card-body">
+                            <!-- Dynamic Insights Charts -->
+                            {% for insight in insights %}
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="small text-muted font-weight-bold">{{ insight.name }}</span>
+                                    <span class="small text-muted">{{ insight.value }} <i
+                                            class="fas fa-chart-bar text-secondary ml-1"></i></span>
+                                </div>
+                                <div class="progress" style="height: 10px;">
+                                    <div class="progress-bar {% if insight.score > 50 %}bg-danger{% else %}bg-primary{% endif %}"
+                                        role="progressbar" style="width: {{ insight.score }}%; opacity: 0.7;"
+                                        aria-valuenow="{{ insight.score }}" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            {% endfor %}
+
+                            <div class="mt-4">
+                                <h6 class="font-weight-bold text-secondary"><i class="fas fa-info-circle mr-2"></i> LIME
+                                    Explanation
+                                </h6>
+                                <ul class="text-muted small pl-3">
+                                    {% for explanation in lime_explanations %}
+                                    <li>{{ explanation }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recommended Actions & Download -->
+                <div class="col-md-5 mb-4">
+                    <!-- Recommended Actions -->
+                    <div class="card shadow-sm border-0 mb-4">
+                        <div class="card-header bg-white border-0 font-weight-bold text-secondary">
+                            <i class="fas fa-clipboard-check text-primary mr-2"></i> Recommended Actions
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li class="d-flex mb-3">
+                                    <i class="fas fa-circle text-warning mt-1 mr-3" style="font-size: 0.5rem;"></i>
+                                    <span class="text-muted small">Lipohyalinosis is changes of cerebral small vessel
+                                        function
+                                        gliosis.</span>
+                                </li>
+                                <li class="d-flex mb-3">
+                                    <i class="fas fa-circle text-warning mt-1 mr-3" style="font-size: 0.5rem;"></i>
+                                    <span class="text-muted small">Lacunoccie is a change of fraction unsegmented
+                                        neutrophils.</span>
+                                </li>
+                                <li class="d-flex">
+                                    <i class="fas fa-circle text-warning mt-1 mr-3" style="font-size: 0.5rem;"></i>
+                                    <span class="text-muted small">Result is actionable. Status tumor. Prognosis says
+                                        90%
+                                        yield.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="mt-4" data-html2canvas-ignore="true">
+                        <button onclick="downloadReport()"
+                            class="btn btn-primary btn-block btn-lg shadow-sm mb-3 font-weight-bold"
+                            style="border-radius: 10px;">
+                            <i class="fas fa-file-download mr-2"></i> Download Full Report
+                        </button>
+                        <a href="{{ prediction_url }}"
+                            class="btn btn-secondary btn-block btn-lg shadow-sm font-weight-bold"
+                            style="border-radius: 10px;">
+                            <i class="fas fa-redo mr-2"></i> Make Another Prediction
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function downloadReport() {
+                const element = document.getElementById('report-content');
+                let filename = 'Disease_Prediction_Report.pdf';
+
+                // Dynamic filename based on prediction type
+                {% if prediction_type == 'breast_cancer' %}
+                filename = 'breast_cancer_Disease_Prediction.pdf';
+                {% elif prediction_type == 'heart' %}
+                filename = 'Heart_Disease_Prediction_Report.pdf';
+                {% elif prediction_type == 'kidney' %}
+                filename = 'Kidney_Disease_Prediction_Report.pdf';
+                {% endif %}
+
+                const opt = {
+                    margin: [0.3, 0.3, 0.3, 0.3],
+                    filename: filename,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, useCORS: true },
+                    jsPDF: { unit: 'in', format: 'letter', orientation: 'landscape' }
+                };
+
+                // Choose the element that our new pdf is generated from.
+                html2pdf().set(opt).from(element).save();
+            }
+        </script>
+        {% endblock %}

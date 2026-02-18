@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section text-white p-5 rounded-lg mb-5"
+    style="background: linear-gradient(rgba(37, 99, 235, 0.8), rgba(30, 64, 175, 0.9)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;">
+    <div class="row align-items-center" style="min-height: 400px;">
+        <div class="col-md-7">
+            <h1 class="display-4 font-weight-bold mb-3 text-white">Multi-Disease<br>Prediction Dashboard</h1>
+            <p class="lead mb-4" style="opacity: 0.9;">
+                Leverage advanced AI to detect heart disease, breast cancer, and chronic kidney disease early.
+                Secure, accurate, and explainable medical insights.
+            </p>
+            <a href="{{ url_for('login') }}" class="btn btn-light btn-lg font-weight-bold px-4">
+                <i class="fa-solid fa-user-doctor mr-2"></i> Your Time | Start Now
+            </a>
+        </div>
+        <div class="col-md-5 d-none d-md-block text-center">
+            <!-- Doctor Image simulated by background, but adding overlay graphic/icon -->
+            <i class="fa-solid fa-heart-pulse fa-5x text-white-50" style="opacity: 0.3;"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Key Features Section -->
+<div class="row mb-5">
+    <div class="col-md-5">
+        <h3 class="font-weight-bold text-primary mb-2">Welcome Back!</h3>
+        <p class="text-secondary">Access your dashboard to manage health data and run new predictions.</p>
+
+        <div class="card border-0 shadow-sm bg-light mt-4">
+            <div class="card-body d-flex justify-content-around align-items-center">
+                <div class="text-center">
+                    <i class="fa-solid fa-user-clock fa-2x text-primary mb-2"></i>
+                    <h4 class="mb-0 font-weight-bold">198</h4>
+                    <small class="text-secondary">Exercises</small>
+                </div>
+                <div class="border-right h-100"></div>
+                <div class="text-center">
+                    <i class="fa-solid fa-heart-circle-check fa-2x text-danger mb-2"></i>
+                    <h4 class="mb-0 font-weight-bold">288</h4>
+                    <small class="text-secondary">Saved Lives</small>
+                </div>
+            </div>
+        </div>
+
+        <a href="{{ url_for('login') }}" class="btn btn-primary-action btn-block mt-4 py-3">View My Reports</a>
+    </div>
+
+    <div class="col-md-1"></div>
+
+    <div class="col-md-6">
+        <h4 class="mb-4">Key Features</h4>
+
+        <div class="media mb-4">
+            <div class="icon-wrapper bg-light text-primary mr-3" style="width: 50px; height: 50px; font-size: 1.5rem;">
+                <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <div class="media-body">
+                <h5 class="mt-0">Early Multi-Disease Prediction</h5>
+                <p class="text-secondary small">Comprehensive analysis for Heart Disease, Breast Cancer, and Chronic
+                    Kidney Disease using state-of-the-art ML models.</p>
+            </div>
+        </div>
+
+        <div class="media mb-4">
+            <div class="icon-wrapper bg-light text-primary mr-3" style="width: 50px; height: 50px; font-size: 1.5rem;">
+                <i class="fa-solid fa-chart-pie"></i>
+            </div>
+            <div class="media-body">
+                <h5 class="mt-0">Explainable AI Insights</h5>
+                <p class="text-secondary small">Understand the "Why" behind every prediction with LIME and Shapley value
+                    visualizations.</p>
+            </div>
+        </div>
+
+        <div class="media">
+            <div class="icon-wrapper bg-light text-success mr-3" style="width: 50px; height: 50px; font-size: 1.5rem;">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="media-body">
+                <h5 class="mt-0">Secure Health Data Management</h5>
+                <p class="text-secondary small">Your medical data is encrypted and stored securely, complying with
+                    standard privacy regulations.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

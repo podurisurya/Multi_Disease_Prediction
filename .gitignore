@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+instance/
+.env
+.flaskenv
+.vscode/
+.idea/
+*.log
+venv/
+env/
+# Large data files/models (optional: include if user wants them on Github)
+# breast_cancer_model.pkl
+# heart_disease_model.pkl
+# kidney_disease_model.pkl

@@ -1,0 +1,253 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-transparent p-0">
+            <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}"><i class="fa-solid fa-house mb-1"></i>
+                    Dashboard</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Chronic Kidney Disease Prediction</li>
+        </ol>
+    </nav>
+    <h2 class="mb-3"><i class="fas fa-lungs text-success mr-2"></i> Chronic Kidney Disease Prediction</h2>
+</div>
+
+<div class="row">
+    <!-- Prediction Form -->
+    <div class="col-lg-8 mb-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <form action="{{ url_for('predict_kidney') }}" method="POST">
+                    <h5 class="text-secondary mb-4">Patient Vitals</h5>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label for="age">Age</label>
+                            <input type="number" step="1" class="form-control" id="age" name="age" placeholder="e.g. 48"
+                                required>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="bp">Blood Pressure (mm/Hg)</label>
+                            <input type="number" step="1" class="form-control" id="bp" name="bp" placeholder="e.g. 80"
+                                required>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="sg">Specific Gravity</label>
+                            <select class="form-control" id="sg" name="sg">
+                                <option value="1.005">1.005</option>
+                                <option value="1.010">1.010</option>
+                                <option value="1.015">1.015</option>
+                                <option value="1.020">1.020</option>
+                                <option value="1.025">1.025</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label for="al">Albumin (0-5)</label>
+                            <select class="form-control" id="al" name="al">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="su">Sugar (0-5)</label>
+                            <select class="form-control" id="su" name="su">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="rbc">Red Blood Cells</label>
+                            <select class="form-control" id="rbc" name="rbc">
+                                <option value="normal">Normal</option>
+                                <option value="abnormal">Abnormal</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label for="pc">Pus Cell</label>
+                            <select class="form-control" id="pc" name="pc">
+                                <option value="normal">Normal</option>
+                                <option value="abnormal">Abnormal</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="pcc">Pus Cell Clumps</label>
+                            <select class="form-control" id="pcc" name="pcc">
+                                <option value="notpresent">Not Present</option>
+                                <option value="present">Present</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="ba">Bacteria</label>
+                            <select class="form-control" id="ba" name="ba">
+                                <option value="notpresent">Not Present</option>
+                                <option value="present">Present</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <h5 class="text-secondary mt-3 mb-4">Blood Levels</h5>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label for="bgr">Blood Glucose Random</label>
+                            <input type="number" step="any" class="form-control" id="bgr" name="bgr"
+                                placeholder="mgs/dl" required>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="bu">Blood Urea</label>
+                            <input type="number" step="any" class="form-control" id="bu" name="bu" placeholder="mgs/dl"
+                                required>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="sc">Serum Creatinine</label>
+                            <input type="number" step="any" class="form-control" id="sc" name="sc" placeholder="mgs/dl"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label for="sod">Sodium</label>
+                            <input type="number" step="any" class="form-control" id="sod" name="sod" placeholder="mEq/L"
+                                required>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="pot">Potassium</label>
+                            <input type="number" step="any" class="form-control" id="pot" name="pot" placeholder="mEq/L"
+                                required>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="hemo">Hemoglobin</label>
+                            <input type="number" step="any" class="form-control" id="hemo" name="hemo" placeholder="gms"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label for="pcv">Packed Cell Volume</label>
+                            <input type="number" step="1" class="form-control" id="pcv" name="pcv" required>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="wc">White Blood Cell Count</label>
+                            <input type="number" step="1" class="form-control" id="wc" name="wc"
+                                placeholder="cells/cumm" required>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="rc">Red Blood Cell Count</label>
+                            <input type="number" step="any" class="form-control" id="rc" name="rc"
+                                placeholder="millions/cmm" required>
+                        </div>
+                    </div>
+
+                    <h5 class="text-secondary mt-3 mb-4">Underlying Conditions</h5>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label for="htn">Hypertension</label>
+                            <select class="form-control" id="htn" name="htn">
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="dm">Diabetes Mellitus</label>
+                            <select class="form-control" id="dm" name="dm">
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="cad">Coronary Artery Disease</label>
+                            <select class="form-control" id="cad" name="cad">
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label for="appet">Appetite</label>
+                            <select class="form-control" id="appet" name="appet">
+                                <option value="good">Good</option>
+                                <option value="poor">Poor</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="pe">Pedal Edema</label>
+                            <select class="form-control" id="pe" name="pe">
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label for="ane">Anemia</label>
+                            <select class="form-control" id="ane" name="ane">
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-2">
+                        <button type="submit" class="btn btn-primary-action btn-block btn-lg shadow-sm">
+                            Predict Kidney Disease
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Info Sidebar -->
+    <div class="col-lg-4 mb-4">
+        <div class="card shadow-sm border-0 mb-4 bg-light">
+            <div class="card-body">
+                <h5 class="text-primary font-weight-bold mb-3">
+                    <i class="fas fa-robot mr-2"></i> Explainable AI
+                </h5>
+                <div class="mb-4">
+                    <small class="text-muted d-block mb-1">1. Start Information Replacement (LIME)</small>
+                    <div class="progress" style="height: 6px;">
+                        <div class="progress-bar bg-info" role="progressbar" style="width: 45%"></div>
+                    </div>
+                </div>
+                <div>
+                    <small class="text-muted d-block mb-1">2. Shapley Values (Feature Impact)</small>
+                    <div class="progress" style="height: 6px;">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 30%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h5 class="text-primary font-weight-bold mb-3">
+                    <i class="fas fa-question-circle mr-2"></i> How It Works
+                </h5>
+                <p class="small text-muted mb-0">
+                    This advanced model analyzes 24 distinct renal parameters including blood chemistry,
+                    urinalysis results, and patient history to predict the probability of Chronic Kidney Disease (CKD).
+                    The explainable AI component highlights which blood markers contributed most to the prediction.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="mb-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb bg-transparent p-0">
+            <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}"><i class="fa-solid fa-house mb-1"></i>
+                    Dashboard</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Heart Disease Prediction</li>
+        </ol>
+    </nav>
+    <h2 class="mb-3"><i class="fa-solid fa-heart-pulse text-danger mr-2"></i> Heart Disease Prediction</h2>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="POST" action="">
+                    <h5 class="mb-4 text-primary">Patient Details</h5>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label class="small font-weight-bold text-secondary">Age</label>
+                            <input type="number" class="form-control" name="age" placeholder="e.g. 45" required>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label class="small font-weight-bold text-secondary">Sex</label>
+                            <select class="form-control" name="sex">
+                                <option value="1">Male</option>
+                                <option value="0">Female</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="small font-weight-bold text-secondary">Chest Pain Type</label>
+                        <select class="form-control" name="cp">
+                            <option value="0">Typical Angina</option>
+                            <option value="1">Atypical Angina</option>
+                            <option value="2">Non-anginal Pain</option>
+                            <option value="3">Asymptomatic</option>
+                        </select>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label class="small font-weight-bold text-secondary">Resting Blood Pressure</label>
+                            <input type="number" class="form-control" name="trestbps" placeholder="mm Hg" required>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label class="small font-weight-bold text-secondary">Cholesterol</label>
+                            <input type="number" class="form-control" name="chol" placeholder="mg/dl" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label class="small font-weight-bold text-secondary">Fasting Blood Sugar > 120 mg/dl</label>
+                            <select class="form-control" name="fbs">
+                                <option value="1">True</option>
+                                <option value="0">False</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label class="small font-weight-bold text-secondary">Resting ECG</label>
+                            <select class="form-control" name="restecg">
+                                <option value="0">Normal</option>
+                                <option value="1">ST-T Wave Abnormality</option>
+                                <option value="2">Left Ventricular Hypertrophy</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label class="small font-weight-bold text-secondary">Max Heart Rate</label>
+                            <input type="number" class="form-control" name="thalach" placeholder="bpm" required>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label class="small font-weight-bold text-secondary">Exercise Induced Angina</label>
+                            <select class="form-control" name="exang">
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label class="small font-weight-bold text-secondary">ST Depression Induced by
+                                Exercise</label>
+                            <input type="number" step="0.1" class="form-control" name="oldpeak" placeholder="e.g. 1.0"
+                                required>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label class="small font-weight-bold text-secondary">Slope of the Peak Exercise ST
+                                Segment</label>
+                            <select class="form-control" name="slope">
+                                <option value="1">Upsloping</option>
+                                <option value="2">Flat</option>
+                                <option value="3">Downsloping</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label class="small font-weight-bold text-secondary">Number of Major Vessels (0-3) Colored
+                                by Flourosopy</label>
+                            <select class="form-control" name="ca">
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label class="small font-weight-bold text-secondary">Thallium Stress Test Result</label>
+                            <select class="form-control" name="thal">
+                                <option value="3">Normal</option>
+                                <option value="6">Fixed Defect</option>
+                                <option value="7">Reversable Defect</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary-action btn-block mt-4" type="submit">Predict Disease</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card bg-light border-0 mb-4">
+            <div class="card-body">
+                <h5 class="text-primary mb-3"><i class="fa-solid fa-robot mr-2"></i> Explainable AI</h5>
+                <p class="small text-secondary mb-2">1. Start Information Replacement (LIME)</p>
+                <div class="progress mb-3" style="height: 6px;">
+                    <div class="progress-bar bg-info" role="progressbar" style="width: 75%"></div>
+                </div>
+                <p class="small text-secondary mb-2">2. Shapley Values (Feature Impact)</p>
+                <div class="progress mb-3" style="height: 6px;">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: 60%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="text-primary mb-3"><i class="fa-solid fa-circle-question mr-2"></i> How It Works</h5>
+                <ul class="list-unstyled small text-secondary">
+                    <li class="mb-2"><i class="fa-solid fa-check text-success mr-2"></i> Enter medical parameters</li>
+                    <li class="mb-2"><i class="fa-solid fa-check text-success mr-2"></i> AI analyzes risk factors</li>
+                    <li class="mb-2"><i class="fa-solid fa-check text-success mr-2"></i> Get instant probability score
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Vishnu HealthAI Palette */
+    --primary-color: #2563EB;
+    /* Royal Blue */
+    --primary-dark: #1E40AF;
+    --secondary-bg: #EFF6FF;
+    /* Light Blue Background */
+    --white: #ffffff;
+    --text-primary: #1F2937;
+    /* Gray 900 */
+    --text-secondary: #6B7280;
+    /* Gray 500 */
+    --border-color: #E5E7EB;
+
+    /* Disease Accents */
+    --heart-color: #EF4444;
+    /* Red */
+    --cancer-color: #EC4899;
+    /* Pink */
+    --kidney-color: #10B981;
+    /* Green */
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+    --auth-bg-gradient: linear-gradient(135deg, #93C5FD 0%, #60A5FA 50%, #3B82F6 100%);
+    --card-radius: 1.25rem;
+    --input-bg: #F8FAFC;
+
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+}
+
+body {
+    background-color: var(--secondary-bg);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #1E3A8A;
+    /* Darker blue for headings as per image */
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--primary-dark);
+    text-decoration: none;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    padding: 0.75rem 0;
+    border-radius: 0 0 1.5rem 1.5rem;
+    /* Matches image rounded bottom navbar */
+}
+
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary-color) !important;
+}
+
+.navbar-brand span {
+    color: #1E40AF;
+}
+
+.nav-link {
+    color: #1F2937 !important;
+    font-weight: 600;
+    padding: 0.5rem 1rem !important;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color) !important;
+}
+
+.btn-primary-action {
+    background-color: #0891B2;
+    /* Teal-ish blue in navbar button */
+    color: var(--white);
+    padding: 0.5rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: background-color 0.2s;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-primary-action:hover {
+    background-color: #0E7490;
+    color: var(--white);
+    text-decoration: none;
+}
+
+/* Auth Pages Side-by-Side */
+.auth-page-wrapper {
+    background: var(--auth-bg-gradient);
+    background-image: radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 20%);
+    min-height: calc(100vh - 100px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    border-radius: 2rem;
+    margin: 1rem;
+}
+
+.auth-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.auth-card {
+    background: var(--white);
+    border-radius: var(--card-radius);
+    padding: 3rem 2.5rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.auth-card h2 {
+    font-size: 2.25rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.auth-card label {
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 0.5rem;
+}
+
+.auth-input-group {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.auth-input-group i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94A3B8;
+}
+
+.auth-input-group .form-control {
+    padding-left: 3rem;
+    background-color: var(--input-bg);
+    border: 1px solid #E2E8F0;
+    height: 3.5rem;
+    border-radius: 0.75rem;
+}
+
+.auth-input-group .form-control:focus {
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    background-color: var(--white);
+}
+
+.btn-auth-submit {
+    background-color: #2563EB;
+    color: white;
+    width: 100%;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    font-size: 1.125rem;
+    border: none;
+    margin-top: 1rem;
+    transition: all 0.2s;
+}
+
+.btn-auth-submit:hover {
+    background-color: #1D4ED8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Auth */
+@media (max-width: 992px) {
+    .auth-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Dashboard Disease Cards */
+.disease-card {
+    text-align: center;
+    padding: 2rem;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.disease-card:hover {
+    border-color: var(--primary-color);
+}
+
+.icon-wrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2.5rem;
+}
+
+.icon-heart {
+    background: #FEF2F2;
+    color: var(--heart-color);
+}
+
+.icon-cancer {
+    background: #FDF2F8;
+    color: var(--cancer-color);
+}
+
+.icon-kidney {
+    background: #ECFDF5;
+    color: var(--kidney-color);
+}
+
+/* Tables */
+.table {
+    margin-bottom: 0;
+}
+
+.table th {
+    border-top: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status-improved {
+    background-color: #ECFDF5;
+    color: var(--kidney-color);
+}
